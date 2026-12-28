@@ -1,0 +1,48 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{% static 'logo.svg' %}"><title>Zen Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1530;color:#fff}
+a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:0 24px}
+header{background:#fff;color:#132247}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+header nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.btn{background:#ff8a2a;color:#0b1530;padding:11px 20px;border-radius:30px;border:0;font:inherit;font-weight:600;cursor:pointer}
+
+h1{font-size:clamp(36px,5vw,58px);line-height:1.1;margin:0 0 18px}p{color:#d3dcf2;line-height:1.6}
+.join{display:flex;gap:8px;background:#132247;border:1px solid #34497d;border-radius:40px;padding:6px;margin-top:28px;max-width:460px}
+.join input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;padding:0 14px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:56px}
+.cards div{background:#132247;border-radius:14px;padding:20px}.cards h3{margin:0;color:#ff8a2a}
+
+.hero{position:relative;margin-bottom:40px}.shot{display:block;width:100%;aspect-ratio:16/9;min-height:520px;object-fit:cover;object-position:left}
+.copy{position:absolute;inset:0 0 0 auto;width:48%;display:flex;flex-direction:column;justify-content:center;padding:32px 5% 32px 8%;background:linear-gradient(90deg,transparent,#0b1530e6 22%)}
+@media(max-width:900px){.shot{min-height:0}.copy{position:static;width:auto;padding:24px;background:none}}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:40px}
+.panel{background:#132247;border-radius:14px;padding:24px}.bars{display:flex;gap:10px;align-items:flex-end;text-align:center;font-size:13px}.bars div{flex:1}.bars i{display:block;border-radius:6px 6px 0 0;margin:6px 0}
+.pie{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}.pie span{width:180px;height:180px;border-radius:50%}.pie li{margin:8px 0}
+footer{background:#132247;border-top:3px solid #ff8a2a;padding:36px 0 18px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.fg h4{margin:0 0 10px;color:#ff8a2a}.fg a{display:block;margin:8px 0;color:#d3dcf2}.copyline{border-top:1px solid #34497d;margin-top:20px;padding-top:16px;font-size:14px;color:#a6b4d8}
+</style></head><body>
+<header><div class="wrap"><b style="font-size:22px"><img src="{% static 'logo.svg' %}" alt="" width="36" height="36" style="vertical-align:middle;margin-right:8px">Zen Tracker</b>
+<nav><a href="/">Home</a><a href="#features">Features</a><a href="{% url 'about' %}">About us</a>
+{% if user.is_authenticated %}<a class="btn" href="{% url 'home' %}">Open dashboard</a>
+{% else %}<a href="{% url 'login' %}">Log in</a><a class="btn" href="{% url 'signup' %}">Get started</a>{% endif %}</nav></div></header>
+<section class="hero"><img class="shot" src="{% static 'hero.jpg' %}" alt="Hands holding a phone with expense tracking icons"><div class="copy">
+<h1>Know where every rupee goes</h1>
+<p>Record income and expenses, set monthly budgets and watch your savings grow, all in one calm dashboard.</p>
+{% if user.is_authenticated %}<p><a class="btn" href="{% url 'home' %}">Open dashboard</a></p>
+{% else %}<form class="join" action="{% url 'signup' %}"><input type="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn">Get started</button></form>{% endif %}
+</div></section>
+<section class="wrap charts"><h2>See your spending at a glance</h2><p>Example month with sample figures.</p><div class="cg">
+<div class="panel bars"><div>₹12,000<i style="height:170px;background:#ff8a2a"></i>Rent</div><div>₹4,200<i style="height:59px;background:#3ec7e0"></i>Food</div><div>₹2,600<i style="height:37px;background:#e85d9e"></i>Shopping</div><div>₹1,850<i style="height:26px;background:#8bd450"></i>Bills</div><div>₹900<i style="height:13px;background:#a78bfa"></i>Travel</div></div>
+<div class="panel pie"><span style="background:conic-gradient(#ff8a2a 0.00% 55.68%, #3ec7e0 55.68% 75.17%, #e85d9e 75.17% 87.24%, #8bd450 87.24% 95.82%, #a78bfa 95.82% 100.00%)" role="img" aria-label="Circle chart of sample spending"></span><ul><li style="color:#ff8a2a">Rent 56%</li><li style="color:#3ec7e0">Food 19%</li><li style="color:#e85d9e">Shopping 12%</li><li style="color:#8bd450">Bills 9%</li><li style="color:#a78bfa">Travel 4%</li></ul></div></div></section>
+<section class="wrap cards" id="features">
+<div><h3>Budgets</h3><p>Set a limit per category and get an alert when you pass it.</p></div>
+<div><h3>Charts</h3><p>Compare categories with bar and circle charts.</p></div>
+<div><h3>Savings goal</h3><p>Choose a monthly target and follow your progress.</p></div></section>
+<footer><div class="wrap fg">
+<div><b><img src="{% static 'logo.svg' %}" alt="" width="30" height="30" style="vertical-align:middle;margin-right:8px">Zen Tracker</b><p>Track every expense with ease.<br>Set budgets and stay in control.<br>Save more, one month at a time.</p></div>
+<div><h4>Explore</h4><a href="/">Home</a><a href="#features">Features</a><a href="{% url 'about' %}">About us</a></div>
+<div><h4>Account</h4><a href="{% url 'login' %}">Log in</a><a href="{% url 'signup' %}">Sign up</a><a href="{% url 'home' %}">Dashboard</a></div>
+</div><div class="wrap copyline">© {% now "Y" %} Zen Tracker. All rights reserved.</div></footer></body></html>

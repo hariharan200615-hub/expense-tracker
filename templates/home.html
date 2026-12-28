@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+{% if over %}<div class="alert">Over budget this month: {{ over|join:", " }}</div>{% endif %}
+<div class="stats">
+<div class="box">Balance<strong>{{ profile.currency }}{{ balance }}</strong></div>
+<div class="box">Total income<strong>{{ profile.currency }}{{ income }}</strong></div>
+<div class="box">Total spent<strong>{{ profile.currency }}{{ expense }}</strong></div>
+<div class="box">Spent this month<strong>{{ profile.currency }}{{ month_spent }}</strong></div></div>
+<div class="stats">
+<div class="box">Savings rate this month<strong>{% if saved is None %}No income yet{% else %}{{ saved }}%{% endif %}</strong></div>
+<div class="box">Average spend per day<strong>{{ profile.currency }}{{ daily }}</strong></div>
+<div class="box">Biggest expense<strong>{% if biggest %}{{ biggest.title }}{% else %}None yet{% endif %}</strong></div></div>
+<div class="box" style="margin-bottom:16px"><h3>Savings goal</h3>
+{% if goal %}Saved {{ profile.currency }}{{ saved_amount|floatformat:0 }} of {{ profile.currency }}{{ goal }} this month
+<div class="track"><i style="width:{{ goal_percent }}%"></i></div>{% else %}<a href="{% url 'settings' %}">Set a monthly goal in Settings</a>{% endif %}</div>
+<form class="box fields" id="add" method="post" style="margin-bottom:16px">{% csrf_token %}
+<h3 style="width:100%;margin:0">{% if edit %}Edit transaction{% else %}Add transaction{% endif %}</h3>
+{{ form.as_p }}<button>Save</button>{% if edit %}<a href="/dashboard/">Cancel</a>{% endif %}</form>
+<div class="grid">
+<div class="box"><h3>This month by category</h3><div class="chart">
+{% for c in cats %}<div class="col">{{ profile.currency }}{{ c.total|floatformat:0 }}<i style="height:{{ c.height }}%;background:{{ c.color }}"></i>{{ c.category }}</div>
+{% empty %}<p>Add an expense to see the chart.</p>{% endfor %}</div></div>
+<div class="box"><h3>Spending share</h3>{% if cats %}<div class="pie">
+<div class="donut" style="background:conic-gradient({{ donut }})"></div>
+<ul>{% for c in cats %}<li><i style="background:{{ c.color }}"></i>{{ c.category }} {{ c.share }}%</li>{% endfor %}</ul></div>
+{% else %}<p>Add an expense to see the circle chart.</p>{% endif %}</div>
+<div class="box" id="budgets"><h3>Monthly budgets</h3>
+{% for b in budgets %}{{ b.category }}: {{ profile.currency }}{{ b.used|floatformat:0 }} of {{ profile.currency }}{{ b.limit|floatformat:0 }}
+<div class="track"><i class="{% if b.over %}over{% endif %}" style="width:{{ b.percent }}%"></i></div>
+{% empty %}<p>Set a limit to track a category.</p>{% endfor %}
+<form class="fields" method="post">{% csrf_token %}{{ budget_form.as_p }}<button>Set budget</button></form></div></div>
+<div class="box" id="history"><h3>{% if q or cat %}Search results{% else %}Recent transactions{% endif %}</h3>
+<form class="fields" method="get"><input name="q" value="{{ q }}" placeholder="Search by title"><select name="cat"><option value="">All categories</option>{% for c in categories %}<option {% if c == cat %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button>Search</button></form>
+<table><tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th>Actions</th></tr>
+{% for t in items %}<tr><td>{{ t.date|date:"d M Y" }}</td><td>{{ t.title }}</td><td>{{ t.category }}</td>
+<td>{% if t.kind == "income" %}+{% else %}-{% endif %}{{ profile.currency }}{{ t.amount }}</td>
+<td><a href="?edit={{ t.pk }}#add">Edit</a> <form method="post" action="{% url 'delete' t.pk %}">{% csrf_token %}<button>Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="5">No transactions found.</td></tr>{% endfor %}</table></div>
+{% endblock %}
