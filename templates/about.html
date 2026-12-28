@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}<h1>About us</h1>
+<div class="box" style="margin-bottom:16px"><h3>Money, without the stress</h3>
+<p>Zen Tracker helps you record what you earn and spend, set limits, and see where your money goes.</p></div>
+<div class="grid"><div class="box"><h3>Our goal</h3><p>Make budgeting simple enough to do every day.</p></div>
+<div class="box"><h3>What you can do</h3><p>Track income and expenses, set budgets and savings goals, view charts and export CSV.</p></div>
+<div class="box"><h3>Built with</h3><p>Python, Django, MySQL, HTML and CSS.</p></div></div>
+{% if not user.is_authenticated %}<p><a href="{% url 'login' %}">Log in</a></p>{% endif %}{% endblock %}

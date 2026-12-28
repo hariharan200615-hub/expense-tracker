@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}<h1>Bill reminders</h1>
+<form class="box fields" method="post" style="margin-bottom:16px">{% csrf_token %}{{ form.as_p }}<button>Add bill</button></form>
+<div class="box"><table><tr><th>Bill</th><th>Amount</th><th>Due date</th><th>Status</th></tr>
+{% for b in bills %}<tr><td>{{ b.name }}</td><td>{{ profile.currency }}{{ b.amount }}</td><td>{{ b.due|date:"d M Y" }}</td><td>
+{% if b.paid %}Paid{% else %}{% if b.due < today %}Overdue{% else %}Upcoming{% endif %}
+<form method="post" action="{% url 'pay' b.pk %}">{% csrf_token %}<button>Mark as paid</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">Add a bill to get a reminder here.</td></tr>{% endfor %}</table></div>{% endblock %}

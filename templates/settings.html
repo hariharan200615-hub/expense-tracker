@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}<h1>Settings</h1>
+<form class="box auth" method="post" style="margin:0 0 16px">{% csrf_token %}{{ form.as_p }}<button>Save settings</button></form>
+<div class="box auth" style="margin:0"><h3>Account</h3><p>Username: {{ user.username }}</p><a href="{% url 'password' %}">Change password</a></div>{% endblock %}

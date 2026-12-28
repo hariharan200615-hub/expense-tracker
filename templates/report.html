@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}<h1>Monthly report</h1>
+<form class="box fields" method="get" style="margin-bottom:16px"><input type="month" name="month" value="{{ month }}" aria-label="Month"><button>Show report</button></form>
+<div class="stats"><div class="box">Income<strong>{{ profile.currency }}{{ income }}</strong></div>
+<div class="box">Spent<strong>{{ profile.currency }}{{ expense }}</strong></div>
+<div class="box">Saved<strong>{{ profile.currency }}{{ saved }}</strong></div></div>
+<div class="box"><table><tr><th>Category</th><th>Spent</th></tr>
+{% for r in rows %}<tr><td>{{ r.category }}</td><td>{{ profile.currency }}{{ r.total }}</td></tr>
+{% empty %}<tr><td colspan="2">No expenses in this month.</td></tr>{% endfor %}</table></div>{% endblock %}
