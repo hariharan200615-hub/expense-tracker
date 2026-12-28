@@ -12,6 +12,6 @@ Features: login, add/edit/delete, monthly budgets with alerts, category chart, s
        python manage.py demo_data
        python manage.py runserver
 
-Open http://127.0.0.1:8000. Demo login: demo / Demo@12345
+Open http://127.0.0.1:8000. Demo login: hari / Hari@123
 
 **XAMPP users:** XAMPP ships MariaDB 10.4, which Django 5 rejects. Run `pip install "Django>=4.2,<5"` after step 4's first command (use Python 3.12 or older).
