@@ -43,3 +43,9 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+if os.getenv("DB_SSL_CA"):
+    DATABASES["default"]["OPTIONS"].update({
+        "ssl_mode": "VERIFY_IDENTITY",
+        "ssl": {"ca": os.getenv("DB_SSL_CA")},
+    })
